@@ -103,7 +103,7 @@ Using your own channels instead of a team code? Close ForeverNotify and, in a Co
 
 - **Boss kills**: fight time, the attempt number that night, "first guild kill" when the boss isn't in the guild records yet, and a group photo
 - **Wipes**: how far into the fight, and the boss's health when the game allows it
-- **Loot** of epic quality or better, as an item card: the item's icon and tooltip (item level, slot, stats), its name linked to its Wowhead page, who won it and the other Need rolls
+- **Loot** of epic quality or better, as an item card: the item's icon and a picture of its in-game tooltip (slot, stats, effects), its name linked to its Wowhead page, who won it and the other Need rolls
 
 **The group photo** is optional: after each boss kill the raid leader is asked "Take a group photo?". **Skip** (or no answer within a minute) takes none. **Count down** starts a 10-second countdown, "Group photo in 10 – face the boss", so the raid can turn to the boss; click **Take now** (or type `/fnotify photo`) to take it straight away. The photo is taken with the whole UI hidden for a moment and uploaded to the night's post. In combat it waits up to 10 seconds more for combat to end. `/fnotify photos` turns the photo question off altogether (and on again).
 
