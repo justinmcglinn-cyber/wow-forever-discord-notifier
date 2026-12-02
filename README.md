@@ -115,6 +115,8 @@ Using your own channels instead of a team code? Close ForeverNotify and, in a Co
 
 **Rehearse before raid night**: close ForeverNotify and, in a Command Prompt, run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe rehearse-raid`. It posts a practice raid night ("ForeverNotify rehearsal") in your raid forum, checks every step (forum post, kill, wipe and loot lines, photo, summary, records table) and prints what worked, then deletes what it posted. The guild's real records aren't touched. Webhooks can't delete a whole forum post, so an admin deletes the leftover post. Add `--keep` to leave it up to look at.
 
+**See how every post looks**: close ForeverNotify and run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe style-preview`. It posts a made-up example of each kind of post (deaths, level-ups, PvP, gold summary, dungeon run) to your channels, marked as a preview and pinging nobody, then deletes them when you press Enter. Add `--keep` to leave them up.
+
 `/fnotify raid` turns the whole feed off for you (and on again).
 
 ## Keeping the team code inside the guild
