@@ -1,6 +1,6 @@
 # ForeverNotify
 
-**World of Warcraft: Forever → Discord.** An add-on plus a small Windows app that posts your deaths, level-ups, PvP fights and kills, and a gold summary when you log out, to your guild's Discord channels as text, as they happen.
+**World of Warcraft: Forever → Discord.** An add-on plus a small Windows app that posts your deaths, level-ups, PvP fights and kills, a gold summary when you log out, and (for leaders) dungeon runs and raid nights with bosses, loot and a group photo, to your guild's Discord channels as they happen.
 
 It's built for guilds where everyone runs it: each player's events land in the shared channels, setting up posts nothing to them, and the app updates itself.
 
@@ -14,9 +14,9 @@ Have your guild's **team code** ready: it's in the pinned message of your guild'
 2. Run it. If Windows SmartScreen says it protected your PC (the app isn't code-signed), click **More info**, then **Run anyway**.
 3. When it asks, paste the team code (copy it with the copy button on the code block in Discord; right-click pastes into the window). There's nothing else to answer.
 
-It then does the rest by itself: installs itself in `%LOCALAPPDATA%\ForeverNotify` (with a Start menu shortcut; you can delete the downloaded file), finds your WoW Forever folder, installs the add-on, checks with Discord that every channel works (quietly: nothing is posted, and it only says something if a channel doesn't work) and turns on **start with Windows**. It finishes with a short summary (`All set:` with the channels, WoW folder, add-on and start with Windows), minimises its window and keeps watching. If WoW Forever was already running, it tells you to type `/reload` in game.
+It then does the rest by itself: installs itself in `%LOCALAPPDATA%\ForeverNotify` (with a Start menu shortcut; you can delete the downloaded file), finds your WoW Forever folder, installs the add-on, checks with Discord that every channel works (quietly: nothing is posted, and it only says something if a channel doesn't work) and turns on **start with Windows**. It finishes with a short summary (`All set:` with the channels, WoW folder, add-on and start with Windows), tucks its window into the ForeverNotify icon by the clock and keeps watching. If WoW Forever was already running, it tells you to type `/reload` in game.
 
-To change anything later, press **Space** in the ForeverNotify window, then **C** (Discord channels, e.g. a new team code), **W** (WoW Forever folder) or **A** (start with Windows on/off). If it can't find your WoW folder by itself, it asks.
+To change anything later, click the ForeverNotify icon by the clock to show its window, press **Space**, then **C** (Discord channels, e.g. a new team code), **W** (WoW Forever folder), **A** (start with Windows on/off) or **P** (pause posting). If it can't find your WoW folder by itself, it asks.
 
 Already running ForeverNotify? Don't download it again: it updates itself, and nothing changes for you. Using your own Discord channels instead? See [Your own channels](#your-own-channels).
 
@@ -26,9 +26,12 @@ Already running ForeverNotify? Don't download it again: it updates itself, and n
 - 💀 **Death**: where you died, and who killed you (player or NPC) when known. Not posted inside raids and dungeons (the group leader's raid or dungeon post shows the wipes instead), battlegrounds or arenas
 - ⬆️ **Level up**: new level, location, time played at the previous level (as in `/played`, so offline time doesn't count)
 - ⚔️ **PvP attack**: your location (zone, subzone, coordinates, zone type), attacker name, level, race, class and guild, your health, and the number of hostile players nearby. World PvP only: not in battlegrounds or arenas
-- 🗡️ **PvP kill**: each enemy-faction player *you* killed (in a group: your target when they died), with their level, class, race and guild when they were your target or had a nameplate, honor earned, your kill streak since your last death, and DOUBLE / TRIPLE / MULTI-KILL and KILLING SPREE → LEGENDARY callouts. Solo, every honorable kill is yours
+- 🗡️ **PvP kill**: each enemy-faction player *you* killed (in a group: your target when they died), with their level, class, race and guild when they were your target or had a nameplate, honor earned and your kill streak since your last death (a hot streak turns the post orange). Solo, every honorable kill is yours
 - ⚔️ **Battle report**: one post per group fight (after 30 s out of combat) with your kills, the group's kills, honor, fight length and the enemies seen dying, instead of a post for every kill your group got. Posted by the group leader's ForeverNotify only, so a fight gets one report however many of you run it
 - 💰 **Logout gold summary**: session length, net gold change and gold/hour, income and spending by source (loot, quests, vendor, AH, mail…), deaths, levels gained, and total gold across all your characters
+- 🗝️ **Dungeon runs** and 🏰 **raid nights** (when you lead and choose to record): bosses, kill times and wipes, loot with item cards, the party and a group photo. See [Raid nights](#raid-nights)
+
+If Discord can't be reached (your internet drops, or Discord is down), posts wait and are sent once it's back, even after a restart. PvP alerts are dropped after 5 minutes (too late to help), everything else after a day.
 
 
 ## Your own channels
@@ -44,6 +47,7 @@ Press **Space** in the ForeverNotify window to open the shortcuts, then:
 - **C**: choose the Discord channels again (a new team code, or your own webhooks). The new channels are checked quietly; only a channel that doesn't work is reported.
 - **W**: choose the WoW Forever folder again (the add-on is installed there).
 - **A**: start with Windows on or off.
+- **P**: pause posting (deaths, level-ups, PvP and gold summaries) until you press it again or restart ForeverNotify. Raid nights and dungeon runs you record still post.
 
 Watching pauses for the question and carries on afterwards. The shortcuts are also open for 15 seconds when ForeverNotify starts; they close by themselves (or press **Esc**), so a stray key press does nothing.
 
@@ -63,9 +67,18 @@ More options (turning a kind of message off, an @mention on PvP alerts so your p
 
 `[notify]` uses the same names (plus `test_messages`) to turn each kind off.
 
+## The icon by the clock
+
+While ForeverNotify runs, its icon sits by the clock (in the **^** overflow if Windows hides it; drag it out to keep it in view). It starts there, with no window and nothing on the taskbar, and only opens a window when you ask for it:
+
+- **Click** the icon to open the window (everything ForeverNotify has logged so far); minimise it to put it back in the icon. Its X is greyed out so it can't be closed by accident: quit from the icon's menu.
+- **Hover** over it to see what it's doing: watching (or waiting for WoW Forever), posts today, the time of the last one, posts waiting to be retried and any that failed. The window's title shows the same.
+- **Right-click** for **Pause posting**, **Show window**, **Check channels** (asks Discord whether every channel still works and tells you in a notification) and **Quit**.
+
+
 ## Start with Windows and updates
 
-ForeverNotify starts minimised when you sign in to Windows (for your user only; no admin rights) and waits quietly until WoW Forever is running. After you log out of the game it still posts the gold summary. Turn it off with **Space → A**, or in Windows' Settings → Apps → Startup. If the window doesn't stay minimised (some Windows Terminal setups), minimise it yourself; it's harmless.
+ForeverNotify starts with Windows (for your user only; no admin rights), goes straight into its icon by the clock and waits quietly until WoW Forever is running. After you log out of the game it still posts the gold summary. Turn it off with **Space → A**, or in Windows' Settings → Apps → Startup.
 
 It keeps itself up to date: at start-up, and every 6 hours while WoW is closed, it checks this page for a newer release, checks the download against the SHA-256 published with the release, swaps it in and restarts. If anything goes wrong the current version keeps running. `check_for_updates = false` in `config.toml` turns this off.
 
@@ -74,6 +87,8 @@ Windows SmartScreen may warn that the app is unrecognised, because it isn't code
 ## Check it works
 
 In game, type `/fnotify test`. Within a few seconds the ForeverNotify window shows the test arriving (`Signal TEST`) and checks every channel with Discord, the raid-night and dungeon channels included. Nothing is posted to Discord: the window only says something if a channel doesn't work.
+
+Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on sends a few test signals with different square sizes and timings, and about 20 seconds later the ForeverNotify window lists which arrived and how to pick one with `/fnotify signal <px> <frames>` (`/fnotify signal default` goes back). Nothing is posted.
 
 ## In-game commands
 
@@ -88,6 +103,8 @@ In game, type `/fnotify test`. Within a few seconds the ForeverNotify window sho
 | `/fnotify record` | Start recording this raid night or dungeon run after saying "Not this time" (raid or party leader) |
 | `/fnotify probe` | Check what the game allows for the raid-night feed and save the report |
 | `/fnotify combatlog` | Turn combat-log reading on/off (off by default on Forever, which forbids it) |
+| `/fnotify signaltest` | Send test signals with different square sizes and timings; the ForeverNotify window says which arrived (posts nothing) |
+| `/fnotify signal <px> <frames>` | Set this PC's signal square (block size 2–12 pixels, hidden that many frames after the screenshot; `-1` = when saved); `/fnotify signal default` goes back |
 | `/fnotify preview` | Show the signal grid for 5 seconds without taking a screenshot |
 | `/fnotify debug` | Toggle debug output in chat |
 
@@ -125,14 +142,14 @@ For guild officers. The team code lets anyone who has it post into your guild's 
 
 - Post it only in a channel locked to a guild role (a members-only channel), e.g. as a pinned message.
 - When someone leaves on bad terms, or the code leaks: delete the webhooks in Discord (**Server Settings → Integrations → Webhooks**), which stops the old code at once; then whoever looks after ForeverNotify for the guild makes new ones and a new code, and posts it in the locked channel.
-- Everyone's ForeverNotify then says Discord no longer has that channel and flashes its taskbar button; they get the new code from the locked channel and paste it with **Space** then **C**.
+- Everyone's ForeverNotify then says Discord no longer has that channel, flashes its taskbar button and shows a notification from its icon; they get the new code from the locked channel and paste it with **Space** then **C**.
 
 
 ## How it works
 
 WoW add-ons can't access the internet, so this has two parts:
 
-1. **The add-on**: when an event happens, the add-on draws a tiny coded colour grid in the top-left corner for a single frame and takes a screenshot.
+1. **The add-on**: when an event happens, the add-on draws a tiny coded colour square in the top-left corner, takes a screenshot and hides the square again a couple of frames later. The game's "Screen captured" message is muted for these (your own screenshots still show it).
 2. **ForeverNotify.exe**: a small app on your PC. It watches the Screenshots folder, decodes the grid, posts a text message to your Discord webhook and deletes the signal screenshot. The gold summary is read from the add-on's saved data, which the game writes when you log out.
 
 If ForeverNotify wasn't running when a signal was taken, it cleans up at its next start: deaths and level-ups from the last 10 minutes are still posted (marked "sent late"), and older signal screenshots are deleted unposted. Each of your own screenshots is read once and remembered in `screenshot_cache.json`, so later start-ups skip it.
@@ -153,7 +170,7 @@ ForeverNotify only reads files the game writes. It never touches the game proces
 
 **Nothing else is sent anywhere.** There's no account, no analytics and nothing sent to the developer. Besides your guild's Discord webhooks, ForeverNotify only contacts GitHub, to check for and download updates, and, for a raid or dungeon leader's item cards, Wowhead's item tooltips (only the item's number is sent).
 
-**What stays on your PC**, in `%LOCALAPPDATA%\ForeverNotify`: `config.toml` (your settings and the guild's webhook addresses) and small state files so nothing is posted twice. The add-on keeps its own saved data in your WoW folder like any add-on. Signal screenshots are deleted as soon as they're read, and a group photo is deleted once Discord has it.
+**What stays on your PC**, in `%LOCALAPPDATA%\ForeverNotify`: `config.toml` (your settings and the guild's webhook addresses) small state files so nothing is posted twice, and `outbox.json`, the posts waiting while Discord can't be reached. The add-on keeps its own saved data in your WoW folder like any add-on. Signal screenshots are deleted as soon as they're read, and a group photo is deleted once Discord has it.
 
 **Keep the team code and webhook addresses private.** Anyone who has them can post into your guild's channels, so never paste them in public places (including GitHub). If one leaks, see [Keeping the team code inside the guild](#keeping-the-team-code-inside-the-guild).
 
@@ -171,5 +188,6 @@ ForeverNotify only reads files the game writes. It never touches the game proces
 ## Troubleshooting
 
 1. **Nothing in Discord?** Type `/fnotify test` in game. Within a few seconds the ForeverNotify window should log `Signal TEST`, plus a line for any channel that doesn't work. If the window shows nothing, check the add-on is enabled at character select and that ForeverNotify points at the right WoW Forever folder (press **Space** then **W** in the ForeverNotify window to choose it again).
-2. **Something missing or odd?** Type `/fnotify` and check no "Blocked by the game" lines are listed.
-3. **Reporting a problem:** turn on `/fnotify debug`, run ForeverNotify with `ForeverNotify.exe -v run`, reproduce it, and share what the window printed.
+2. **Some signals missing?** Type `/fnotify signaltest` (see [Check it works](#check-it-works)); `/fnotify signal 6 -1` brings back the larger, slower square of earlier versions.
+3. **Something missing or odd?** Type `/fnotify` and check no "Blocked by the game" lines are listed.
+4. **Reporting a problem:** turn on `/fnotify debug`, run ForeverNotify with `ForeverNotify.exe -v run`, reproduce it, and share what the window printed.
