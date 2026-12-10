@@ -64,6 +64,7 @@ More options (turning a kind of message off, an @mention on PvP alerts so your p
 | `pvp_flag` | PvP flag on/off (only with `/fnotify flag` in game); empty = `pvp_alerts` |
 | `raid_nights` | 🏰 Raid-night feed (raid leaders; a Discord forum channel). Never uses `default` |
 | `dungeons` | Dungeon runs (a plain text channel). Never uses `default` |
+| `leaderboard` | 🏆 Meters leaderboard (a read-only text channel; leaders write to it). Never uses `default` |
 
 `[notify]` uses the same names (plus `test_messages`) to turn each kind off.
 
@@ -101,6 +102,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify photo` | Take the boss-kill group photo now |
 | `/fnotify end` | End the dungeon run (group photo, then posted) or raid night now, and remember the last boss you killed as that instance's final boss (leader) |
 | `/fnotify record` | Start recording this raid night or dungeon run after saying "Not this time" (raid or party leader) |
+| `/fnotify meters` | Turn meters on or off for the raid night or dungeon run you're recording (raid or party leader) |
 | `/fnotify probe` | Check what the game allows for the raid-night feed and save the report |
 | `/fnotify combatlog` | Turn combat-log reading on/off (off by default on Forever, which forbids it) |
 | `/fnotify signaltest` | Send test signals with different square sizes and timings; the ForeverNotify window says which arrived (posts nothing) |
@@ -112,7 +114,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 
 For raid leaders (and dungeon leaders). Get the guild's raid team code from the members-only channel and paste it with **Space** then **C**; it adds the `raid_nights` channel (a Discord forum) and, if the guild uses one, the `dungeons` channel. Nobody else in the raid needs to do anything: only the raid leader's ForeverNotify posts, and if the leader doesn't run it there's no feed that night. Nothing pings anyone.
 
-**Recording is the leader's choice**: when you start leading a raid (or a dungeon party) inside the instance, a popup asks "post this raid night to your guild's Discord?". **Record** posts it; **Not this time** posts nothing for that raid or run. Changed your mind? Type `/fnotify record` to start recording after all. A `/reload` keeps your answer, and a raid night that moves on to another raid carries on without asking again.
+**Recording is the leader's choice**: when you start leading a raid (or a dungeon party) inside the instance, a popup asks "post this raid night to your guild's Discord?". **Record** posts it; **Record with meters** posts it with each player's numbers and score (see **Meters** below); **Not this time** posts nothing for that raid or run. Changed your mind? Type `/fnotify record` to start recording after all. A `/reload` keeps your answer, and a raid night that moves on to another raid carries on without asking again.
 
 Using your own channels instead of a team code? Close ForeverNotify and, in a Command Prompt, run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe set-webhook raid_nights` (paste the forum channel's webhook when asked; it also starts the **Guild records** post) and `... set-webhook dungeons` for a dungeons text channel. Then start ForeverNotify again.
 
@@ -128,11 +130,17 @@ Using your own channels instead of a team code? Close ForeverNotify and, in a Co
 
 **Dungeon runs** (on by default; type `/fnotify dungeons` to turn them off): posted when you lead the party, say **Record** when asked, and your guild has a `dungeons` channel. Each run is one message when the last boss dies, or 10 minutes after you leave the dungeon (step out, for example to escape a wipe, and come back within 10 minutes: you're asked **Carry on** or **New run**; Carry on, or pulling the next boss, keeps the same run, New run posts the run so far and starts a new one; going into a different dungeon ends it at once): run time, bosses with their kill times and wipes (the final boss crowned), every rare or better item anyone got and who got it (with the Need rolls for epic items; green items are counted), the party, and a group photo of the final boss. The best drops (up to four, rare or better) get an item card under the message, and every item name links to its Wowhead page. ForeverNotify knows how every Forever dungeon ends: its final boss, each wing's final boss, or, for Ragefire Chasm and the Stockade, all of their bosses (except Blackmaw Hold, not yet published; you're told in game when the last boss isn't known). Where it doesn't, or gets it wrong, type `/fnotify end` after the last boss: the group photo countdown starts, the run is posted, and that boss is remembered so the next run there finishes by itself.
 
+**Meters**: choose **Record with meters** (or type `/fnotify meters`) and after each boss your add-on reads the game's own damage meter, the same numbers its meter window shows (it's never reset, so your own meter keeps its numbers). The dungeon post then lists each player with a **score out of 100**, their damage or healing per second and total over the whole run (trash included) and any deaths, grouped by role (and under each boss, that fight's top damage and healing), with a 👑 for the top score and up to three **Nice to know** lines (a new guild best, personal bests, the biggest improvement, interrupts and dispels, a clean run). Raid kills get a short line with the top damage and healing; the night summary gets a Meters section.
+
+The score compares each player with the others in the same role that fight (damage dealers with damage dealers, healers with healers), plus surviving, avoiding avoidable damage, and interrupts and dispels, weighted by role. A lone tank or healer is compared with their own best on that boss; until there is one their score shows `—`. It's the guild's own number for that group on that boss, not a logs parse. Only the leader needs ForeverNotify for everyone to be included.
+
+**Leaderboard**: if your guild has a `leaderboard` channel (officers: a read-only text channel; run `set-webhook leaderboard` with its webhook, which also posts the board, then share the new team code), it keeps the guild's raid bests per boss, dungeon bests and the latest personal bests, updated by every leader after each run. Without it the scores still post, but there are no personal bests or guild bests.
+
 **Before the first raid**: type `/fnotify probe` in a dungeon or raid (best after a boss fight with a loot roll) and share what it prints with your officers. It checks what the Forever client allows: encounter events, boss health, loot-roll chat lines, which boss is last, hiding the UI for the photo, and what the game's built-in damage meter shows add-ons (for a coming meters feature; run it right after a boss, out of combat).
 
 **Rehearse before raid night**: close ForeverNotify and, in a Command Prompt, run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe rehearse-raid`. It posts a practice raid night ("ForeverNotify rehearsal") in your raid forum, checks every step (forum post, kill, wipe and loot lines, photo, summary, records table) and prints what worked, then deletes what it posted. The guild's real records aren't touched. Webhooks can't delete a whole forum post, so an admin deletes the leftover post. Add `--keep` to leave it up to look at.
 
-**See how every post looks**: close ForeverNotify and run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe style-preview`. It posts a made-up example of each kind of post (deaths, level-ups, PvP, gold summary, dungeon run) to your channels, marked as a preview and pinging nobody, then deletes them when you press Enter. Add `--keep` to leave them up.
+**See how every post looks**: close ForeverNotify and run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe style-preview`. It posts a made-up example of each kind of post (deaths, level-ups, PvP, gold summary, dungeon run with and without meters, the leaderboard) to your channels, marked as a preview and pinging nobody, then deletes them when you press Enter. Add `--keep` to leave them up.
 
 `/fnotify raid` turns the whole feed off for you (and on again).
 
@@ -166,7 +174,7 @@ ForeverNotify only reads files the game writes. It never touches the game proces
 - Your character's name, level and where you are (zone, area, coordinates) with each death, level-up and PvP alert.
 - Who attacked or killed you, and the enemy players you killed (name, level, class, race, guild), as the game showed them.
 - Time played per level, and after logout your gold for the session (earned and spent by source) and across your characters.
-- If you lead a raid or dungeon run and choose to record it: the bosses, fight times and wipes, the loot and who won it (Need rolls for epic items), the party's names, classes and levels, and the group photo.
+- If you lead a raid or dungeon run and choose to record it: the bosses, fight times and wipes, the loot and who won it (Need rolls for epic items), the party's names, classes and levels, and the group photo. With meters: each player's damage, healing, damage taken, interrupts, dispels and deaths per boss and over a dungeon run, and their score; the leaderboard keeps the guild's bests and each player's last kills per boss (a file attached to the board).
 
 **Nothing else is sent anywhere.** There's no account, no analytics and nothing sent to the developer. Besides your guild's Discord webhooks, ForeverNotify only contacts GitHub, to check for and download updates, and, for a raid or dungeon leader's item cards, Wowhead's item tooltips (only the item's number is sent).
 
