@@ -31,6 +31,8 @@ Already running ForeverNotify? Don't download it again: it updates itself, and n
 - 💰 **Gold summary** when you log out: time online, net gold change, income and spending by source (loot, quests, vendor, AH, mail…), deaths, levels gained, and your gold on this character and across all your characters. A session where nothing happened (no gold, levels or deaths) isn't posted
 - 🗝️ **Dungeon runs**, 🎯 **Solo clears** and 🏰 **Raid nights** (when you lead and choose to record): bosses, kill times and wipes, loot with item cards, the party and a group photo. See [Raid nights](#raid-nights)
 
+Personal posts open with your class icon, name and level; dungeon runs, Solo clears and raid nights carry a picture banner across the top, and runs recorded with meters carry a bar chart of everyone's score, DPS or HPS and avoidable damage; the Gold summary carries a receipt picture. The words are all still in the post too, so nothing is lost if a picture can't be shown.
+
 If Discord can't be reached (your internet drops, or Discord is down), posts wait and are sent once it's back, even after a restart. PvP alerts are dropped after 5 minutes (too late to help), everything else after a day.
 
 
@@ -116,6 +118,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify signal <px> <frames>` | Set this PC's signal square (block size 2–12 pixels, hidden that many frames after the screenshot; `-1` = when saved); `/fnotify signal default` goes back |
 | `/fnotify preview` | Show the signal grid for 5 seconds without taking a screenshot |
 | `/fnotify debug` | Debug lines in chat on or off |
+| `/fnotify warehouse` | The Warehouse look for the posts this PC makes: `on`, `off`, or `guild` (follow the team code, the default); on its own it says which is set |
 
 A mistyped command answers `No command "xyz". /fnotify help lists them.`
 
@@ -123,7 +126,7 @@ A mistyped command answers `No command "xyz". /fnotify help lists them.`
 
 `/fnotify` on its own (or Esc > Options > AddOns > ForeverNotify) opens a panel framed like the game's own windows; Esc or its X closes it, and you can drag it. Every button does exactly what its `/fnotify` command does. Four tabs:
 
-- **Notifications**: tick boxes in two columns, **Your posts** (Deaths, Level-ups, PvP alerts, PvP kills, PvP flag changes, Gold summary) and **When you lead a group** (Dungeon runs, Solo clears, Raid nights, Group photos), plus **Troubleshooting** (Combat log, Debug lines in chat). Click the box or its name.
+- **Notifications**: tick boxes in two columns, **Your posts** (Deaths, Level-ups, PvP alerts, PvP kills, PvP flag changes, Gold summary) and **When you lead a group** (Dungeon runs, Solo clears, Raid nights, Group photos), plus **Troubleshooting** (Combat log, Debug lines in chat). Click the box or its name. Under it, **Look**: a Warehouse look button that steps through guild default, on and off. It changes only the posts your PC makes (your own posts, and runs or raid nights you lead), and your choice stays when you paste a new team code. The leaderboard always keeps the guild's look.
 - **Leader tools**: a line at the top saying whether you're recording (or why it can't), then **This run** (Record, which reads **Recording** while you are; Record with meters, which becomes Turn meters on / off; End run now; Take group photo) and **Checks (post nothing)** (Test connection, Signal test, Probe).
 - **Meter window**: show or hide it, what it measures, this fight or overall, how many rows (8, 10, 12 or 15), reset its position, the in-combat check.
 - **Status**: the same rows as `/fnotify status`.
@@ -225,5 +228,6 @@ ForeverNotify only reads files the game writes. It never touches the game proces
 1. **Nothing in Discord?** Type `/fnotify test` in game. Within a few seconds the ForeverNotify window should log `From the game: /fnotify test`, then `Every Discord channel works.` or a line for any channel that doesn't. If the window shows nothing, check the add-on is enabled at character select and that ForeverNotify points at the right WoW Forever folder (press **Space** then **W** in the ForeverNotify window to choose it again).
 2. **Some signals missing?** Type `/fnotify signaltest` (see [Check it works](#check-it-works)); `/fnotify signal 6 -1` brings back the larger, slower square of earlier versions.
 3. **Something missing or odd?** Type `/fnotify status` and check its "Blocked by the game" line says nothing.
+   **Pictures in posts causing trouble** (slow posts, a picture that looks wrong)? Add `pictures = false` under `[look]` in `%LOCALAPPDATA%\ForeverNotify\config.toml` (add the `[look]` line if it isn't there) and restart ForeverNotify: posts then go out with their words only.
 
 4. **Reporting a problem:** turn on `/fnotify debug`, run ForeverNotify with `ForeverNotify.exe -v run`, reproduce it, and share what the window printed.
