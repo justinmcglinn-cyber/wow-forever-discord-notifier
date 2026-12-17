@@ -23,7 +23,7 @@ Already running ForeverNotify? Don't download it again: it updates itself, and n
 
 ## What it posts
 
-- 💀 **Deaths**: where you died, and who killed you (player or NPC) when known; from your second death in a session, which one it was (`3rd death this session`). Not posted inside raids and dungeons (the group leader's raid or dungeon post shows the wipes instead), battlegrounds or arenas
+- 💀 **Deaths**: where you died, and who killed you (player or NPC) when known. Not posted inside raids and dungeons (the group leader's raid or dungeon post shows the wipes instead), battlegrounds or arenas
 - ⬆️ **Level-ups**: new level, where you are, time played at the previous level (as in `/played`, so offline time doesn't count) and your character's total played time
 - 🚨 **PvP alerts** ("is under attack"): your location (zone, subzone, coordinates, zone type), attacker name, level, race, class and guild, your health, and the number of hostile players nearby. World PvP only: not in battlegrounds or arenas
 - 🗡️ **PvP kills**: each enemy-faction player *you* killed (in a group: your target when they died), with their level, class, race and guild when they were your target or had a nameplate, honor earned, your kill streak since your last death (from 2), two kills close together, and your health when it was low (a hot streak turns the post orange). Solo, every honorable kill is yours
