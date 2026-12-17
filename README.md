@@ -111,7 +111,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify end` | End the dungeon run (group photo, then posted) or raid night now, and remember the boss you killed last as that instance's final boss (leader) |
 | `/fnotify record` | Start recording this raid night or dungeon run after saying "Not this time" (raid or party leader); if it can't, it says why |
 | `/fnotify meters` | Turn meters on or off for the raid night or dungeon run you're recording (raid or party leader) |
-| `/fnotify dps` | Show or hide the meter window (see [The meter window](#the-meter-window)). `/fnotify dps damage` / `healing` / `avoidable` / `interrupts` and `overall` / `fight` set what it shows, `/fnotify dps rows 12` how many players (5 to 15), `/fnotify dps check` says what the game let it show in combat, `/fnotify dps reset` moves it back |
+| `/fnotify dps` | Show or hide the meter window (see [The meter window](#the-meter-window)). `/fnotify dps damage` / `healing` / `avoidable` / `interrupts` and `fight` / `overall` / `run` set what it shows, `/fnotify dps rows 12` how many players (3 to 25), `/fnotify dps scale 120` its size (60 to 200%), `/fnotify dps lock` stops moving and sizing, `/fnotify dps game` opens the game's own meter, `/fnotify dps ask` brings back the question in dungeons, `/fnotify dps check` says what the game let it show in combat, `/fnotify dps reset` puts it back where and how it started |
 | `/fnotify probe` | Check what the game allows for Raid nights and meters, and save the report |
 | `/fnotify combatlog` | Turn combat-log reading on/off (off by default on Forever, which forbids it) |
 | `/fnotify signaltest` | Send test signals with different square sizes and timings; the ForeverNotify window says which arrived (posts nothing) |
@@ -128,14 +128,21 @@ A mistyped command answers `No command "xyz". /fnotify help lists them.`
 
 - **Notifications**: tick boxes in two columns, **Your posts** (Deaths, Level-ups, PvP alerts, PvP kills, PvP flag changes, Gold summary) and **When you lead a group** (Dungeon runs, Solo clears, Raid nights, Group photos), plus **Troubleshooting** (Combat log, Debug lines in chat). Click the box or its name. Under it, **Look**: a Warehouse look button that steps through guild default, on and off. It changes only the posts your PC makes (your own posts, and runs or raid nights you lead), and your choice stays when you paste a new team code. The leaderboard always keeps the guild's look.
 - **Leader tools**: a line at the top saying whether you're recording (or why it can't), then **This run** (Record, which reads **Recording** while you are; Record with meters, which becomes Turn meters on / off; End run now; Take group photo) and **Checks (post nothing)** (Test connection, Signal test, Probe).
-- **Meter window**: show or hide it, what it measures, this fight or overall, how many rows (8, 10, 12 or 15), reset its position, the in-combat check.
+- **Meter window**: show or hide it, what it measures, this fight, overall or this run, how many rows (5 to 25), lock it, whether to ask in dungeons, reset its place and size, the game's own meter, the in-combat check.
 - **Status**: the same rows as `/fnotify status`.
 
 Whether Discord got a post isn't shown in game (the add-on can't hear back): the ForeverNotify window and its icon by the clock show that.
 
 ## The meter window
 
-`/fnotify dps` shows a small window with a bar per player from the game's own damage meter (it only reads it, never resets it). Its header says what it shows and for how long (`Damage · this fight`, with a fight clock). **Click the title** to switch between damage, healing, avoidable damage and interrupts, **right-click** for this fight or overall (everything since the meter was reset), **drag the title** to move it (it grows downward from where you put it). Each row has the player's place, name (long names are cut before the numbers), total and per second, with numbers written the game's way (`48K`, `1.2M`). Your own row is always there, marked with a brighter bar and a pale gold name, and kept as the last row with your real place when you're further down; the mouse wheel scrolls to the rest. Out of combat, hover a bar for the details (place and class, total and per second, share of the group). It shows 8 players by default: `/fnotify dps rows 5` to `15` changes that.
+`/fnotify dps` shows a small window with a bar per player from the game's own damage meter (it only reads it, never resets it). When you enter a dungeon or raid it asks whether you want it: **Show meter window** or **Not now**, and tick **Remember my choice** to have it open by itself from then on, or never be asked again (`/fnotify dps ask` asks again; `/fnotify dps ask always` / `never` sets it). Its header says what it shows and for how long (`Damage · this fight`, with a fight clock).
+
+- **Click the title** to switch between damage, healing (with shields, after the fight), avoidable damage and interrupts. **Right-click** for this fight, overall (everything since the meter was reset) or **this run** (every fight since the leader chose Record with meters: the numbers the Discord post will use; only on the leader's PC).
+- **Move** it by dragging the title. **Size** it by dragging its bottom right corner: wider, narrower, and as many rows as you like (3 to 25, it snaps to whole rows). **Shift + drag the corner** to make everything bigger or smaller. It remembers all of it. `/fnotify dps lock` stops it being moved or sized by accident, `/fnotify dps reset` puts it back.
+- Each row has the player's place, name, total and per second, written the game's way (`48K`, `1.2M`). Your own row is marked with a brighter bar and a pale gold name, and kept as the last row with your real place when you're further down; the mouse wheel scrolls to the rest. Out of combat, hover a bar for the details.
+- **Leading a group**, the bottom line says whether this run counts: *Recording with meters: on the leaderboard*, *Recording without meters: not on the leaderboard*, or *Not recording*.
+- **After a boss kill** it shows your DPS (or HPS if you healed more) against your own best on that boss, and the best it has seen there: `Rhahk'Zor: you 2000 DPS, new best (+12%) · best seen 2500 Shieldy`. Widen the window to read it all.
+- Live bars in combat, spell breakdowns and death recaps are what the game's own meter does best: `/fnotify dps game` opens it (or Esc > Options > Gameplay Enhancements > Damage Meter).
 
 ## Raid nights
 
