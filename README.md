@@ -114,7 +114,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify dps` | Show or hide the meter window (see [The meter window](#the-meter-window)). `/fnotify dps damage` / `healing` / `avoidable` / `interrupts` and `fight` / `overall` / `run` set what it shows, `/fnotify dps rows 12` how many players (3 to 25), `/fnotify dps lock` stops moving and sizing, `/fnotify dps min` folds it to its title bar and opens it again, `/fnotify dps ask` brings back the question in dungeons, `/fnotify dps check` says what the game let it show in combat, `/fnotify dps clear` resets its stats (this fight and overall), `/fnotify dps reset` puts it back where and how it started |
 | `/fnotify size` | Open the menu with the size slider for every ForeverNotify window in the game; `/fnotify size 120` sets the size (60 to 200%) |
 | `/fnotify opacity` | The same menu, with the opacity slider; `/fnotify opacity 60` sets how solid the windows' backgrounds are (10 to 100%; text and bars stay readable) |
-| `/fnotify skin` | How the windows look on this PC: `press`, `metropolis`, `neon` or `classic` (also in the right-click menu). The change shows after a reload, which it offers to do |
+| `/fnotify skin` | How the windows look on this PC: `press`, `metropolis`, `neon` or `classic` (also in the right-click menu). The change shows after you type `/reload` |
 | `/fnotify resets` | Whether the game said this dungeon was reset, and how many fresh ones you've had in the last hour |
 | `/fnotify probe` | Check what the game allows for Raid nights and meters, and save the report |
 | `/fnotify combatlog` | Turn combat-log reading on/off (off by default on Forever, which forbids it) |
