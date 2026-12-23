@@ -114,6 +114,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify dps` | Show or hide the meter window (see [The meter window](#the-meter-window)). `/fnotify dps damage` / `healing` / `avoidable` / `interrupts` and `fight` / `overall` / `run` set what it shows, `/fnotify dps rows 12` how many players (3 to 25), `/fnotify dps lock` stops moving and sizing, `/fnotify dps min` folds it to its title bar and opens it again, `/fnotify dps ask` brings back the question in dungeons, `/fnotify dps check` says what the game let it show in combat, `/fnotify dps clear` resets its stats (this fight and overall), `/fnotify dps reset` puts it back where and how it started |
 | `/fnotify size` | Open the menu with the size slider for every ForeverNotify window in the game; `/fnotify size 120` sets the size (60 to 200%) |
 | `/fnotify opacity` | The same menu, with the opacity slider; `/fnotify opacity 60` sets how solid the windows' backgrounds are (10 to 100%; text and bars stay readable) |
+| `/fnotify skin` | How the windows look on this PC: `press`, `metropolis`, `neon` or `classic` (also in the right-click menu). The change shows after a reload, which it offers to do |
 | `/fnotify resets` | Whether the game said this dungeon was reset, and how many fresh ones you've had in the last hour |
 | `/fnotify probe` | Check what the game allows for Raid nights and meters, and save the report |
 | `/fnotify combatlog` | Turn combat-log reading on/off (off by default on Forever, which forbids it) |
@@ -182,7 +183,7 @@ The score compares each player with the others in the same role that fight (dama
 
 **Rehearse before raid night**: close ForeverNotify and, in a Command Prompt, run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe rehearse-raid`. It posts a practice raid night ("ForeverNotify rehearsal") in your raid forum, checks every step (forum post, kill, wipe and loot lines, photo, summary, records table) and prints what worked, then deletes what it posted. The guild's real records aren't touched. Webhooks can't delete a whole forum post, so an admin deletes the leftover post. Add `--keep` to leave it up to look at.
 
-**See how every post looks**: close ForeverNotify and run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe style-preview`. It posts a made-up example of each kind of post (deaths, Level-ups, PvP, the Gold summary, a dungeon run with and without meters, a Solo clear and a Solo run, a raid night's opening message, the leaderboard; `--theme warehouse` shows the guild's other look) to your channels, marked as a preview and pinging nobody, then deletes them when you press Enter. Add `--keep` to leave them up.
+**See how every post looks**: close ForeverNotify and run `%LOCALAPPDATA%\ForeverNotify\ForeverNotify.exe style-preview`. It posts a made-up example of each kind of post (deaths, Level-ups, PvP, the Gold summary, a dungeon run with and without meters, a Solo clear and a Solo run, a raid night's opening message, the leaderboard; `--theme warehouse` shows the guild's other look, `--skin press`, `metropolis` or `neon` the pictures in another skin) to your channels, marked as a preview and pinging nobody, then deletes them when you press Enter. Add `--keep` to leave them up.
 
 `/fnotify raid` turns Raid nights off for you (and on again).
 
