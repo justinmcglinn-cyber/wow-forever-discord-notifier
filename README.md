@@ -115,6 +115,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify size` | Open the menu with the size slider for every ForeverNotify window in the game; `/fnotify size 120` sets the size (60 to 200%) |
 | `/fnotify opacity` | The same menu, with the opacity slider; `/fnotify opacity 60` sets how solid the windows' backgrounds are (10 to 100%; text and bars stay readable) |
 | `/fnotify skin` | How the windows look on this PC: `press`, `metropolis`, `neon` or `classic` (also in the right-click menu). The change shows after you type `/reload` |
+| `/fnotify avatar` | your character's face on your own posts; stand still for about 35 seconds. Do it once on each character. `list` shows who has one, `remove` takes this one's away |
 | `/fnotify resets` | Whether the game said this dungeon was reset, and how many fresh ones you've had in the last hour |
 | `/fnotify probe` | Check what the game allows for Raid nights and meters, and save the report |
 | `/fnotify combatlog` | Turn combat-log reading on/off (off by default on Forever, which forbids it) |
@@ -207,7 +208,7 @@ If ForeverNotify wasn't running when a signal was taken, it cleans up at its nex
 
 The grid is drawn in physical screen pixels, so resolution, UI scale and window size don't matter: it decodes from 720p to 4K and ultrawide, and in windowed mode.
 
-ForeverNotify only reads files the game writes. It never touches the game process and never sends keystrokes. Your own screenshots are never changed or uploaded (the only picture it uploads is the raid or dungeon group photo, taken by the add-on when the leader chooses **Count down**).
+ForeverNotify only reads files the game writes. It never touches the game process and never sends keystrokes. Your own screenshots are never changed or uploaded (the only pictures it uploads from the game are taken by the add-on when someone asks for them: the raid or dungeon group photo, when the leader chooses **Count down**, and your character's face, if you type `/fnotify avatar`).
 
 
 ## Privacy: what it sends and what it keeps
@@ -216,12 +217,13 @@ ForeverNotify only reads files the game writes. It never touches the game proces
 
 - Your character's name, level and where you are (zone, area, coordinates) with each death, level-up and PvP alert.
 - Who attacked or killed you, and the enemy players you killed (name, level, class, race, guild), as the game showed them.
+- A small picture of your character's face, only if you made one with `/fnotify avatar`. It's your character in the game, never you.
 - Time played per level, and after logout your gold for the session (earned and spent by source) and across your characters.
 - If you lead a raid or dungeon run and choose to record it: the bosses, fight times and wipes, the loot and who won it (Need rolls for epic items), the party's names, classes and levels, and the group photo. With meters: each player's damage, healing, avoidable damage taken, interrupts, dispels and deaths per boss and over a dungeon run, and their score; the leaderboard keeps the guild's bests and each player's last kills per boss (a file attached to the board).
 
 **Nothing else is sent anywhere.** There's no account, no analytics and nothing sent to the developer. Besides your guild's Discord webhooks, ForeverNotify only contacts GitHub, to check for and download updates, and, for a raid or dungeon leader's item cards, Wowhead's item tooltips (only the item's number is sent).
 
-**What stays on your PC**, in `%LOCALAPPDATA%\ForeverNotify`: `config.toml` (your settings and the guild's webhook addresses), small state files so nothing is posted twice, `outbox.json`, the posts waiting while Discord can't be reached, and a log of what happened (`forevernotify.log`, and `signals.jsonl` with what the add-on sent). The log starts afresh as it grows (a few MB at most) and never holds webhook addresses or the team code. The add-on keeps its own saved data in your WoW folder like any add-on. Signal screenshots are deleted as soon as they're read, and a group photo is deleted once Discord has it.
+**What stays on your PC**, in `%LOCALAPPDATA%\ForeverNotify`: `config.toml` (your settings and the guild's webhook addresses), small state files so nothing is posted twice, `outbox.json`, the posts waiting while Discord can't be reached, and a log of what happened (`forevernotify.log`, and `signals.jsonl` with what the add-on sent). The log starts afresh as it grows (a few MB at most) and never holds webhook addresses or the team code. The add-on keeps its own saved data in your WoW folder like any add-on. Signal screenshots are deleted as soon as they're read, and a group photo is deleted once Discord has it. Your characters' faces are kept in the `avatars` folder until you type `/fnotify avatar remove`.
 
 **Keep the team code and webhook addresses private.** Anyone who has them can post into your guild's channels, so never paste them in public places (including GitHub). If one leaks, see [Keeping the team code inside the guild](#keeping-the-team-code-inside-the-guild).
 
