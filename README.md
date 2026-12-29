@@ -116,7 +116,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify opacity` | The same menu, with the opacity slider; `/fnotify opacity 60` sets how solid the windows' backgrounds are (10 to 100%; text and bars stay readable) |
 | `/fnotify skin` | How the windows look on this PC: `press`, `metropolis`, `neon` or `classic` (also in the right-click menu). The change shows after you type `/reload` |
 | `/fnotify ghost` | `off` or `on`: the race against your best run of this dungeon, in the meter and recording windows (on) |
-| `/fnotify avatar` | your character's face on your own posts; stand still for about 35 seconds. Do it once on each character. `list` shows who has one, `remove` takes this one's away |
+| `/fnotify avatar` | your character's face on your own posts; stand still for about 35 seconds. Do it once on each character. `list` shows who has one, `remove` takes this one's away. When you log in on a character without one it asks if you want to make it; tick **Don't ask again** if you don't. `ask` turns that question on or off. Both are in the settings panel too |
 | `/fnotify redline` | `off` or `on`: the bar with a mark at your own best, in a boss fight you've won before (on) |
 | `/fnotify resets` | Whether the game said this dungeon was reset, and how many fresh ones you've had in the last hour |
 | `/fnotify probe` | Check what the game allows for Raid nights and meters, and save the report |
@@ -134,7 +134,7 @@ A mistyped command answers `No command "xyz". /fnotify help lists them.`
 
 `/fnotify` on its own (or Esc > Options > AddOns > ForeverNotify) opens a panel in the same look as the other windows (it follows your skin); Esc or its X closes it, and you can drag it. Every button does exactly what its `/fnotify` command does. Four tabs:
 
-- **Notifications**: tick boxes in two columns, **Your posts** (Deaths, Level-ups, PvP alerts, PvP kills, PvP flag changes, Gold summary) and **When you lead a group** (Dungeon runs, Solo runs, Raid nights, Group photos), plus **Troubleshooting** (Combat log, Debug lines in chat). Click the box or its name. Under it, **Look**: **Window skin** says which skin your windows have and opens the menu to change it, and a Warehouse look button that steps through guild default, on and off. It changes only the posts your PC makes (your own posts, and runs or raid nights you lead), and your choice stays when you paste a new team code. The leaderboard always keeps the guild's look.
+- **Notifications**: tick boxes in two columns, **Your posts** (Deaths, Level-ups, PvP alerts, PvP kills, PvP flag changes, Gold summary) and **When you lead a group** (Dungeon runs, Solo runs, Raid nights, Group photos), plus **Troubleshooting** (Combat log, Debug lines in chat) and **Avatar** (make one of this character, and whether you're asked at login). Click the box or its name. Under it, **Look**: **Window skin** says which skin your windows have and opens the menu to change it, and a Warehouse look button that steps through guild default, on and off. It changes only the posts your PC makes (your own posts, and runs or raid nights you lead), and your choice stays when you paste a new team code. The leaderboard always keeps the guild's look.
 - **Leader tools**: a line at the top saying whether you're recording (or why it can't), then **This run** (Record, which reads **Recording** while you are; Record with meters, which becomes Turn meters on / off; End run now; Take group photo) and **Checks (post nothing)** (Test connection, Signal test, Probe).
 - **Meter window**: show or hide it, what it measures, this fight, overall or this run, how many rows (5 to 25), lock it, whether to ask in dungeons, the size of all windows (a slider), reset its stats, reset its place and size, the in-combat check.
 - **Status**: the same rows as `/fnotify status`.
@@ -212,7 +212,7 @@ If ForeverNotify wasn't running when a signal was taken, it cleans up at its nex
 
 The grid is drawn in physical screen pixels, so resolution, UI scale and window size don't matter: it decodes from 720p to 4K and ultrawide, and in windowed mode.
 
-ForeverNotify only reads files the game writes. It never touches the game process and never sends keystrokes. Your own screenshots are never changed or uploaded (the only pictures it uploads from the game are taken by the add-on when someone asks for them: the raid or dungeon group photo, when the leader chooses **Count down**, and your character's face, if you type `/fnotify avatar`).
+ForeverNotify only reads files the game writes. It never touches the game process and never sends keystrokes. Your own screenshots are never changed or uploaded (the only pictures it uploads from the game are taken by the add-on when someone asks for them: the raid or dungeon group photo, when the leader chooses **Count down**, and your character's face, if you choose to make an avatar).
 
 
 ## Privacy: what it sends and what it keeps
@@ -221,7 +221,7 @@ ForeverNotify only reads files the game writes. It never touches the game proces
 
 - Your character's name, level and where you are (zone, area, coordinates) with each death, level-up and PvP alert.
 - Who attacked or killed you, and the enemy players you killed (name, level, class, race, guild), as the game showed them.
-- A small picture of your character's face, only if you made one with `/fnotify avatar`. It's your character in the game, never you.
+- A small picture of your character's face, only if you made an avatar. It's your character in the game, never you.
 - Time played per level, and after logout your gold for the session (earned and spent by source) and across your characters.
 - If you lead a raid or dungeon run and choose to record it: the bosses, fight times and wipes, the loot and who won it (Need rolls for epic items), the party's names, classes and levels, and the group photo. With meters: each player's damage, healing, damage taken, interrupts, dispels and deaths per boss and over a dungeon run, and their score; the leaderboard keeps the guild's bests and each player's last kills per boss (a file attached to the board).
 
