@@ -86,7 +86,7 @@ While ForeverNotify runs, its icon sits by the clock (in the **^** overflow if W
 
 ForeverNotify starts with Windows (for your user only; no admin rights), goes straight into its icon by the clock and waits quietly until WoW Forever is running. After you log out of the game it still posts the gold summary. Turn it off with **Space → A**, or in Windows' Settings → Apps → Startup.
 
-It keeps itself up to date: at start-up, and every 6 hours while WoW is closed, it checks this page for a newer release, checks the download against the SHA-256 published with the release, swaps it in and restarts, never in the middle of a run or a post. A new release reaches everyone about a day after it's published. If the new version doesn't start, the previous one comes back by itself; once it has run well, the previous version and other leftovers are cleared off your PC. `check_for_updates = false` in `config.toml` turns this off.
+It keeps itself up to date: at start-up, and every hour while WoW is closed, it checks this page for a newer release, checks the download against the SHA-256 published with the release, swaps it in and restarts, never in the middle of a run or a post. A new release reaches everyone about an hour after it's published. If the new version doesn't start, the previous one comes back by itself; once it has run well, the previous version and other leftovers are cleared off your PC. `check_for_updates = false` in `config.toml` turns this off.
 
 Windows SmartScreen may warn that the app is unrecognised, because it isn't code-signed: click **More info → Run anyway**. Each release lists the SHA-256 of the exe; in PowerShell, `Get-FileHash .\ForeverNotify.exe` should print the same.
 
