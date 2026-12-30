@@ -53,7 +53,7 @@ Press **Space** in the ForeverNotify window to open the shortcuts, then:
 
 Watching pauses for the question and carries on afterwards. The shortcuts are also open for 15 seconds when ForeverNotify starts; they close by themselves (or press **Esc**), so a stray key press does nothing.
 
-More options (turning a kind of message off, an @mention on PvP alerts so your phone pings, separate channels for PvP kills or the PvP flag) are in `config.toml` in `%LOCALAPPDATA%\ForeverNotify`: open it in Notepad and restart ForeverNotify afterwards. Its `[webhooks]` section names each channel:
+More options (turning a kind of message off, an @mention on PvP alerts so your phone pings, a separate channel for PvP kills) are in `config.toml` in `%LOCALAPPDATA%\ForeverNotify`: open it in Notepad and restart ForeverNotify afterwards. Its `[webhooks]` section names each channel:
 
 | Name | Messages |
 |---|---|
@@ -63,7 +63,6 @@ More options (turning a kind of message off, an @mention on PvP alerts so your p
 | `pvp_alerts` | 🚨 PvP alerts ("is under attack") |
 | `pvp_kills` | 🗡️ Your PvP kills and group battle reports |
 | `gold_summary` | 💰 Gold summary (after you log out) |
-| `pvp_flag` | PvP flag on/off (only with `/fnotify flag` in game); empty = `pvp_alerts` |
 | `raid_nights` | 🏰 Raid nights (raid leaders; a Discord forum channel). Never uses `default` |
 | `dungeons` | 🗝️ Dungeon runs and 🎯 Solo runs (a plain text channel). Never uses `default` |
 | `leaderboard` | 🏆 Meters leaderboard (a read-only text channel; leaders write to it). Never uses `default` |
@@ -104,7 +103,7 @@ Signals not arriving reliably on your PC? Type `/fnotify signaltest`: the add-on
 | `/fnotify status` | A few lines in chat: what's posting and what isn't, whether you're recording (and if not, why), the last signal sent, the combat log and anything the game blocked |
 | `/fnotify help` | Every command, grouped: posts on/off, leading, meter window, checks |
 | `/fnotify test` | Check the whole path from the game to the ForeverNotify window, and every Discord channel (posts nothing) |
-| `/fnotify death` / `level` / `pvp` / `kill` / `summary` / `flag` | Turn Deaths, Level-ups, PvP alerts, PvP kills, the Gold summary or PvP flag changes on or off (`flag` is off by default); chat answers e.g. `Level-ups on` |
+| `/fnotify death` / `level` / `pvp` / `kill` / `summary` | Turn Deaths, Level-ups, PvP alerts, PvP kills or the Gold summary on or off; chat answers e.g. `Level-ups on` |
 | `/fnotify raid` / `photos` / `dungeons` | Turn Raid nights (on), Group photos (on) or Dungeon runs (on) on or off; see [Raid nights](#raid-nights) |
 | `/fnotify solo` | Turn Solo runs (on) on or off: alone in a dungeon you're asked whether to record the run, and at the end whether to post it to the dungeons channel |
 | `/fnotify photo` | Take the group photo now; `/fnotify photo skip` skips it (a dungeon run is still posted) |
@@ -134,7 +133,7 @@ A mistyped command answers `No command "xyz". /fnotify help lists them.`
 
 `/fnotify` on its own (or Esc > Options > AddOns > ForeverNotify) opens a panel in the same look as the other windows (it follows your skin); Esc or its X closes it, and you can drag it. Every button does exactly what its `/fnotify` command does. Four tabs:
 
-- **Notifications**: tick boxes in two columns, **Your posts** (Deaths, Level-ups, PvP alerts, PvP kills, PvP flag changes, Gold summary) and **When you lead a group** (Dungeon runs, Solo runs, Raid nights, Group photos), plus **Troubleshooting** (Combat log, Debug lines in chat) and **Avatar** (make one of this character, and whether you're asked at login). Click the box or its name. Under it, **Look**: **Window skin** says which skin your windows have and opens the menu to change it, and a Warehouse look button that steps through guild default, on and off. It changes only the posts your PC makes (your own posts, and runs or raid nights you lead), and your choice stays when you paste a new team code. The leaderboard always keeps the guild's look.
+- **Notifications**: tick boxes in two columns, **Your posts** (Deaths, Level-ups, PvP alerts, PvP kills, Gold summary) and **When you lead a group** (Dungeon runs, Solo runs, Raid nights, Group photos), plus **Troubleshooting** (Combat log, Debug lines in chat) and **Avatar** (make one of this character, and whether you're asked at login). Click the box or its name. Under it, **Look**: **Window skin** says which skin your windows have and opens the menu to change it, and a Warehouse look button that steps through guild default, on and off. It changes only the posts your PC makes (your own posts, and runs or raid nights you lead), and your choice stays when you paste a new team code. The leaderboard always keeps the guild's look.
 - **Leader tools**: a line at the top saying whether you're recording (or why it can't), then **This run** (Record, which reads **Recording** while you are; Record with meters, which becomes Turn meters on / off; End run now; Take group photo) and **Checks (post nothing)** (Test connection, Signal test, Probe).
 - **Meter window**: show or hide it, what it measures, this fight, overall or this run, how many rows (5 to 25), lock it, whether to ask in dungeons, the size of all windows (a slider), reset its stats, reset its place and size, the in-combat check.
 - **Status**: the same rows as `/fnotify status`.
