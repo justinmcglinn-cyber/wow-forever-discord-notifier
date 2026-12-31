@@ -31,7 +31,7 @@ Already running ForeverNotify? Don't download it again: it updates itself, close
 - 💰 **Gold summary** when you log out: time online, net gold change, income and spending by source (loot, quests, vendor, AH, mail…), deaths, levels gained, and your gold on this character and across all your characters. A session where nothing happened (no gold, levels or deaths) isn't posted
 - 🗝️ **Dungeon runs**, 🎯 **Solo runs** and 🏰 **Raid nights** (when you lead and choose to record): bosses, kill times and wipes, loot with item cards, the party and a group photo. See [Raid nights](#raid-nights)
 
-Personal posts open with your class icon, name and level; dungeon runs, Solo runs and raid nights carry a picture banner across the top, and runs recorded with meters carry bar charts of everyone's damage or healing, DPS or HPS and score; the Gold summary carries a receipt picture. If a picture can't be made or sent, the post says it in words instead, so nothing is lost.
+Personal posts open with your class icon, name and level; dungeon runs, Solo runs and raid nights carry a picture banner across the top, and runs recorded with meters carry pictures of the bosses and everyone's damage or healing, DPS or HPS and score (a Solo run: its bosses and what you earned); the Gold summary carries a receipt picture. If a picture can't be made or sent, the post says it in words instead, so nothing is lost.
 
 If Discord can't be reached (your internet drops, or Discord is down), posts wait and are sent once it's back, even after a restart. PvP alerts are dropped after 5 minutes (too late to help), everything else after a day.
 
